@@ -1,0 +1,9 @@
+[submodule "EduManage_WEB"]
+	path = EduManage_WEB
+	url = https://github.com/Jaguilars5/EduManage_WEB.git
+[submodule "EduManage_APP"]
+	path = EduManage_APP
+	url = https://github.com/Jaguilars5/EduManage_APP.git
+[submodule "EduManage_BACK"]
+	path = EduManage_BACK
+	url = https://github.com/Jaguilars5/EduManage_BACK.git

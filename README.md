@@ -1,43 +1,138 @@
 # EduManage
 
-EduManage es una plataforma para apoyar la gestión académica de instituciones educativas. Este repositorio funciona como punto de entrada para sus aplicaciones web, móvil y servidor, integradas como submódulos de Git.
+Plataforma integral de gestión académica, seguimiento estudiantil y analítica predictiva de riesgo escolar. Este repositorio actúa como punto de entrada unificado para los tres proyectos del ecosistema, integrados mediante submódulos de Git.
 
-## Proyectos
+---
 
-| Proyecto | Descripción |
-| --- | --- |
-| [EduManage_WEB](EduManage_WEB/README.md) | Aplicación web para administrar procesos académicos y consultar información según el perfil del usuario. |
-| [EduManage_APP](EduManage_APP/README.md) | Aplicación móvil para docentes: asistencia, calificaciones, conducta y actividades. |
-| [EduManage_BACK](EduManage_BACK/README.md) | API y servicios del sistema, con módulos académicos, gestión de usuarios y analítica. |
+## Arquitectura del ecosistema
 
-Cada proyecto mantiene su propio ciclo de desarrollo y dependencias. El repositorio padre registra la revisión exacta de cada submódulo para que el conjunto pueda reproducirse.
+```mermaid
+flowchart LR
+    WEB["EduManage_WEB\nReact 19 · Vite · Tailwind CSS\nPuerto 5173"]
+    APP["EduManage_APP\nExpo · React Native · SQLite\nOffline-First · Puerto 8081"]
+    BACK["EduManage_BACK\nDjango 4.2 · DRF · ASGI · Socket.IO\nCelery · ML · Puerto 8000"]
+    DB[("PostgreSQL 15\nPuerto 5432")]
+    REDIS[("Redis 7\nBroker · Caché · Pub/Sub")]
+
+    WEB -- "REST API / JWT + Socket.IO" --> BACK
+    APP -- "REST API / JWT + Sync Bidireccional" --> BACK
+    BACK --> DB
+    BACK --> REDIS
+```
+
+---
+
+## Proyectos incluidos
+
+| Proyecto | Rol en la plataforma | Stack principal | Puerto / Entorno |
+| :--- | :--- | :--- | :--- |
+| [**EduManage_WEB**](EduManage_WEB/README.md) | Aplicación web administrativa y académica con vistas por rol (`RECTOR`, `DIRECTOR`, `DECE`, `DOCENTE`, `ESTUDIANTE`, `REPRESENTANTE`). | React 19, TypeScript, Vite 8, Tailwind CSS 4, Redux Toolkit, Socket.IO | `http://localhost:5173` |
+| [**EduManage_APP**](EduManage_APP/README.md) | Aplicación móvil **offline-first** para docentes: toma de asistencia, calificaciones, conducta, horarios y actividades con sincronización automática. | Expo SDK 56, React Native, NativeWind v5, Zustand v5, `expo-sqlite` | Metro `:8081` (Android / iOS) |
+| [**EduManage_BACK**](EduManage_BACK/README.md) | API REST, tiempo real (Socket.IO), tareas asíncronas y motor de riesgo académico con Machine Learning. | Django 4.2, DRF, Uvicorn/ASGI, Celery, scikit-learn, PostgreSQL 15, Redis 7 | `http://localhost:8000` |
+
+---
+
+## Capacidades principales
+
+- **Gestión institucional y curricular:** años lectivos, niveles, subniveles, grados, secciones, asignaturas, ofertas académicas, asignación docente y horarios.
+- **Expediente estudiantil y comunidad educativa:** registro de estudiantes, representantes legales, parentescos, matrículas y necesidades educativas especiales.
+- **Seguimiento académico diario:** bloques de evaluación, actividades, calificaciones numéricas y escalas cualitativas, asistencia diaria e incidentes conductuales.
+- **Operación móvil offline-first:** almacenamiento local en SQLite con cola de sincronización idempotente para trabajo en entornos con conectividad intermitente.
+- **Analítica y alertas tempranas:** cálculo de riesgo estudiantil (heurístico + modelo de Machine Learning), simulador de escenarios y notificaciones en tiempo real.
+- **Seguridad y control de acceso (IAM):** autenticación JWT con renovación automática, control granular por roles/permisos y borrado lógico en dos fases.
+
+---
 
 ## Inicio rápido
 
-Clona el repositorio junto con los proyectos:
+### 1. Clonar el ecosistema completo
 
-```sh
+```bash
 git clone --recurse-submodules https://github.com/Jaguilars5/EduManage.git
 cd EduManage
 ```
 
-Si ya tienes el repositorio y necesitas inicializar los submódulos:
+Si ya clonaste el repositorio padre sin los submódulos, inicialízalos con:
 
-```sh
+```bash
 git submodule update --init --recursive
 ```
 
-Para instrucciones de instalación, configuración y ejecución, consulta el README de cada proyecto. El backend se puede iniciar con Docker Compose desde `EduManage_BACK`; la web y la app móvil requieren sus propias herramientas de desarrollo.
+### 2. Levantar los servicios en orden recomendado
 
-## Estructura
+1. **Backend (`EduManage_BACK`)** — Levanta PostgreSQL, Redis, API ASGI, Celery y Flower con Docker Compose:
+   ```bash
+   cd EduManage_BACK
+   cp .env.example .env
+   docker compose up --build
+   ```
+   Consulta [EduManage_BACK/README.md](EduManage_BACK/README.md) para ejecutar los seeds iniciales y crear el superusuario.
+
+2. **Aplicación Web (`EduManage_WEB`)** — Instala dependencias y levanta el servidor de desarrollo:
+   ```bash
+   cd EduManage_WEB
+   cp .env.example .env
+   pnpm install
+   pnpm run dev
+   ```
+   Consulta [EduManage_WEB/README.md](EduManage_WEB/README.md) para más opciones (incluido Docker).
+
+3. **Aplicación Móvil (`EduManage_APP`)** — Configura la URL del backend y arranca Expo:
+   ```bash
+   cd EduManage_APP
+   cp .env.example .env
+   pnpm install
+   pnpm start
+   ```
+   Consulta [EduManage_APP/README.md](EduManage_APP/README.md) para detalles de emuladores Android/iOS y configuración de red LAN.
+
+---
+
+## Estructura del repositorio
 
 ```text
 EduManage/
-├── EduManage_WEB/   # Aplicación web (submódulo)
-├── EduManage_APP/   # Aplicación móvil (submódulo)
-└── EduManage_BACK/  # API y servicios (submódulo)
+├── .gitmodules        # Definición y ramas de los submódulos
+├── README.md          # Documentación general del ecosistema
+├── EduManage_BACK/    # Submódulo: API Django, Celery, Socket.IO y ML
+├── EduManage_WEB/     # Submódulo: Frontend Web (React + Vite)
+└── EduManage_APP/     # Submódulo: App Móvil Docente (Expo + SQLite)
 ```
 
-## Trabajo con submódulos
+---
 
-Los submódulos quedan fijados a la revisión registrada por este repositorio. Después de actualizar el padre, ejecuta `git submodule update --init --recursive` para sincronizar esas revisiones. Los cambios hechos dentro de un proyecto deben confirmarse en su propio repositorio; luego, el repositorio padre puede registrar el nuevo puntero del submódulo.
+## Flujo de trabajo con submódulos Git
+
+Cada proyecto mantiene su propio repositorio, historial de commits y ciclo de dependencias. El repositorio padre fija la revisión exacta de cada submódulo para asegurar entornos reproducibles.
+
+### Actualizar tu copia local tras un `git pull`
+
+```bash
+git pull
+git submodule update --init --recursive
+```
+
+### Traer los últimos commits de `main` de todos los submódulos
+
+```bash
+git submodule update --remote --merge
+```
+
+### Publicar cambios correctamente (evitar punteros rotos)
+
+1. Confirma y sube tus cambios **primero** dentro del submódulo correspondiente:
+   ```bash
+   cd EduManage_WEB   # (o EduManage_BACK / EduManage_APP)
+   git add .
+   git commit -m "feat: descripción del cambio"
+   git push origin main
+   ```
+2. Regresa al repositorio padre y actualiza el puntero del submódulo:
+   ```bash
+   cd ..
+   git add EduManage_WEB
+   git commit -m "chore: update EduManage_WEB submodule pointer"
+   git push origin main
+   ```
+
+> **Importante:** nunca registres en el repositorio padre un commit de submódulo que no haya sido subido previamente (`git push`) a su repositorio remoto, ya que impedirá clonar o actualizar los submódulos en otros equipos.

@@ -26,9 +26,9 @@ flowchart LR
 
 | Proyecto | Rol en la plataforma | Stack principal | Puerto / Entorno |
 | :--- | :--- | :--- | :--- |
-| [**EduManage_WEB**](EduManage_WEB/README.md) | Aplicación web administrativa y académica con vistas por rol (`RECTOR`, `DIRECTOR`, `DECE`, `DOCENTE`, `ESTUDIANTE`, `REPRESENTANTE`). | React 19, TypeScript, Vite 8, Tailwind CSS 4, Redux Toolkit, Socket.IO | `http://localhost:5173` |
-| [**EduManage_APP**](EduManage_APP/README.md) | Aplicación móvil **offline-first** para docentes: toma de asistencia, calificaciones, conducta, horarios y actividades con sincronización automática. | Expo SDK 56, React Native, NativeWind v5, Zustand v5, `expo-sqlite` | Metro `:8081` (Android / iOS) |
-| [**EduManage_BACK**](EduManage_BACK/README.md) | API REST, tiempo real (Socket.IO), tareas asíncronas y motor de riesgo académico con Machine Learning. | Django 4.2, DRF, Uvicorn/ASGI, Celery, scikit-learn, PostgreSQL 15, Redis 7 | `http://localhost:8000` |
+| [**EduManage_WEB**](https://github.com/Jaguilars5/EduManage_WEB/blob/main/README.md) | Aplicación web administrativa y académica con vistas por rol (`RECTOR`, `DIRECTOR`, `DECE`, `DOCENTE`, `ESTUDIANTE`, `REPRESENTANTE`). | React 19, TypeScript, Vite 8, Tailwind CSS 4, Redux Toolkit, Socket.IO | `http://localhost:5173` |
+| [**EduManage_APP**](https://github.com/Jaguilars5/EduManage_APP/blob/main/README.md) | Aplicación móvil **offline-first** para docentes: toma de asistencia, calificaciones, conducta, horarios y actividades con sincronización automática. | Expo SDK 56, React Native, NativeWind v5, Zustand v5, `expo-sqlite` | Metro `:8081` (Android / iOS) |
+| [**EduManage_BACK**](https://github.com/Jaguilars5/EduManage_BACK/blob/main/README.md) | API REST, tiempo real (Socket.IO), tareas asíncronas y motor de riesgo académico con Machine Learning. | Django 4.2, DRF, Uvicorn/ASGI, Celery, scikit-learn, PostgreSQL 15, Redis 7 | `http://localhost:8000` |
 
 ---
 
@@ -66,7 +66,7 @@ git submodule update --init --recursive
    cp .env.example .env
    docker compose up --build
    ```
-   Consulta [EduManage_BACK/README.md](EduManage_BACK/README.md) para ejecutar los seeds iniciales y crear el superusuario.
+   Consulta [EduManage_BACK/README.md](https://github.com/Jaguilars5/EduManage_BACK/blob/main/README.md) para ejecutar los seeds iniciales y crear el superusuario.
 
 2. **Aplicación Web (`EduManage_WEB`)** — Instala dependencias y levanta el servidor de desarrollo:
    ```bash
@@ -75,7 +75,7 @@ git submodule update --init --recursive
    pnpm install
    pnpm run dev
    ```
-   Consulta [EduManage_WEB/README.md](EduManage_WEB/README.md) para más opciones (incluido Docker).
+   Consulta [EduManage_WEB/README.md](https://github.com/Jaguilars5/EduManage_WEB/blob/main/README.md) para más opciones (incluido Docker).
 
 3. **Aplicación Móvil (`EduManage_APP`)** — Configura la URL del backend y arranca Expo:
    ```bash
@@ -84,7 +84,7 @@ git submodule update --init --recursive
    pnpm install
    pnpm start
    ```
-   Consulta [EduManage_APP/README.md](EduManage_APP/README.md) para detalles de emuladores Android/iOS y configuración de red LAN.
+   Consulta [EduManage_APP/README.md](https://github.com/Jaguilars5/EduManage_APP/blob/main/README.md) para detalles de emuladores Android/iOS y configuración de red LAN.
 
 ---
 
